@@ -12,18 +12,24 @@
 > **Instructions (delete before your final push):** list at least 2
 > things your stakeholder didn't say that your code still had to decide,
 > such as what counts as "low stock." For each one, fill in:
-> **Question:** what wasn't specified? **Assumption:** what did you
-> decide? **Risk:** what goes wrong if the assumption is wrong, and how
+> **Question:** what wasn't specified?
+> When is rush hour, 
+ >**Assumption:** what did you
+> Decide?
+> I Decided 6-7pm
+> **Risk:** what goes wrong if the assumption is wrong, and how
 > would you check it?
+>Thankfully since the data doesnt give us times when ingredients are used, while that would have been useful info we dont need to base our work on that metric rather just show the patterns of which ingredents change in quantity.
 
 1. Assumption 1
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   When is rush hour?
+   I Decided 6-7pm based on my own experience in the restuarant industry, and based on this New York Post article https://nypost.com/2024/07/01/lifestyle/nyc-restaurants-say-hottest-reservations-at-at-7-p-m/
+   Thankfully since the data doesnt give us times when ingredients are used, while that would have been useful info we dont need to base our work on that metric rather just show the patterns of which ingredents change in quantity.
+   
 2. Assumption 2
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   Is the data set in chronological order
+   - I assume it is in chronological order over the course of a week because what I believe to be the quantity shows up as much larger early on in the very first few rows, but later as it goes on it is much much smaller quanities with only some things being only half as much as early on.
+   - A very risky assumption as it is fundamental to answering Diegos question, If for example the data set was randomly order, and we organized data as if it was chronological it would completely warp the story we are tryna make seen here.
 
 ## The 3+ edge cases you found and handled
 
@@ -33,7 +39,7 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. _TODO_
+1. Line 304 {need to insert whats wrong with it}
 2. _TODO_
 3. _TODO_
 

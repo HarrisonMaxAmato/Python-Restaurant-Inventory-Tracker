@@ -10,8 +10,8 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
-
-
+from dataclasses import dataclass
+@dataclass
 class YourInventoryItem:
     """
     TODO: rename this class to something that fits your scenario, and
