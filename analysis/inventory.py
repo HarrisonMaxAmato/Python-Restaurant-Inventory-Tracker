@@ -115,32 +115,83 @@ def validate_line(line):
 
 
 def process_transactions(lines):
-    """TODO: write your own docstring."""
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    pass
+    """Apply valid transactions and return the updated inventory."""
+    items = []
+
+    for line in lines:
+        transaction, error = validate_line(line)
+
+        if error:
+            print(f"SKIPPED - {error}: {line.strip()}")
+            continue
+
+        command, name, quantity, category = transaction
+        item = find_item(items, name)
+
+        if command == "ADD":
+            if item:
+                item.quantity += quantity
+            else:
+                items.append(FoodType(name, category, quantity))
+
+        elif command == "REMOVE":
+            if item is None:
+                print(f"SKIPPED - cannot remove {name}: item not in inventory")
+            elif quantity > item.quantity:
+                print(f"SKIPPED - cannot remove {quantity} {name}: only {item.quantity} in stock")
+            else:
+                item.quantity -= quantity
+
+        elif command == "SEARCH":
+            if item:
+                print(f"Found {name}: {item.quantity} in stock ({item.category})")
+            else:
+                print(f"{name} was not found in inventory")
+
+    return items
+
 
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
-    # TODO: implement
-    pass
+    """Return the matching item, or None if it is not in the inventory."""
+    for item in items:
+        if item.name.lower() == name.lower():
+            return item
+    return None
 
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
+    """Save inventory items as JSON."""
+    inventory_data = []
+
+    for item in items:
+        item_data = {
+            "name": item.name,
+            "category": item.category,
+            "quantity": item.quantity
+        }
+        inventory_data.append(item_data)
+
+    with open(filepath, "w") as file:
+        json.dump(inventory_data, file, indent=4)
 
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Print all inventory items and a separate list of low-stock items."""
+    print("Inventory:")
+    for item in items:
+        print(f"{item.name} ({item.category}): {item.quantity}")
+
+    print("\nLow-stock items:")
+    low_stock_found = False
+
+    for item in items:
+        if item.is_low_stock():
+            print(f"{item.name} ({item.category}): {item.quantity}")
+            low_stock_found = True
+
+    if not low_stock_found:
+        print("None")
 
 
 # TODO: point this at the data file for the scenario you chose.

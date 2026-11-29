@@ -1,0 +1,142 @@
+[
+    {
+        "name": "Roma Tomatoes",
+        "category": "Produce",
+        "quantity": 35
+    },
+    {
+        "name": "Yellow Onions",
+        "category": "Produce",
+        "quantity": 61
+    },
+    {
+        "name": "Chicken Breast",
+        "category": "Protein",
+        "quantity": 40
+    },
+    {
+        "name": "Ground Beef",
+        "category": "Protein",
+        "quantity": 38
+    },
+    {
+        "name": "Olive Oil",
+        "category": "Dry Goods",
+        "quantity": 35
+    },
+    {
+        "name": "All-Purpose Flour",
+        "category": "Dry Goods",
+        "quantity": 1
+    },
+    {
+        "name": "Jasmine Rice",
+        "category": "Dry Goods",
+        "quantity": 56
+    },
+    {
+        "name": "Whole Milk",
+        "category": "Dairy",
+        "quantity": 87
+    },
+    {
+        "name": "Cheddar Cheese",
+        "category": "Dairy",
+        "quantity": 122
+    },
+    {
+        "name": "Unsalted Butter",
+        "category": "Dairy",
+        "quantity": 0
+    },
+    {
+        "name": "Garlic Cloves",
+        "category": "Produce",
+        "quantity": 77
+    },
+    {
+        "name": "Russet Potatoes",
+        "category": "Produce",
+        "quantity": 50
+    },
+    {
+        "name": "Fresh Basil",
+        "category": "Produce",
+        "quantity": 87
+    },
+    {
+        "name": "Kosher Salt",
+        "category": "Dry Goods",
+        "quantity": 85
+    },
+    {
+        "name": "Black Pepper",
+        "category": "Dry Goods",
+        "quantity": 83
+    },
+    {
+        "name": "Salmon Fillets",
+        "category": "Protein",
+        "quantity": 68
+    },
+    {
+        "name": "Shrimp",
+        "category": "Protein",
+        "quantity": 5
+    },
+    {
+        "name": "Romaine Lettuce",
+        "category": "Produce",
+        "quantity": 32
+    },
+    {
+        "name": "Red Bell Peppers",
+        "category": "Produce",
+        "quantity": 40
+    },
+    {
+        "name": "White Vinegar",
+        "category": "Dry Goods",
+        "quantity": 74
+    },
+    {
+        "name": "Soy Sauce",
+        "category": "Dry Goods",
+        "quantity": 47
+    },
+    {
+        "name": "Eggs",
+        "category": "Dairy",
+        "quantity": 35
+    },
+    {
+        "name": "Heavy Cream",
+        "category": "Dairy",
+        "quantity": 55
+    },
+    {
+        "name": "Carrots",
+        "category": "Produce",
+        "quantity": 29
+    },
+    {
+        "name": "Celery",
+        "category": "Produce",
+        "quantity": 100
+    },
+    {
+        "name": "Dried Oregano",
+        "category": "Dry Goods",
+        "quantity": 48
+    },
+    {
+        "name": "Lemons",
+        "category": "Produce",
+        "quantity": 63
+    },
+    {
+        "name": "Parmesan Cheese",
+        "category": "Dairy",
+        "quantity": 111
+    }
+]

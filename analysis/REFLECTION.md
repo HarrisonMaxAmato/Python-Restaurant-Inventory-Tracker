@@ -31,6 +31,11 @@
    - I assume it is in chronological order over the course of a week because what I believe to be the quantity shows up as much larger early on in the very first few rows, but later as it goes on it is much much smaller quanities with only some things being only half as much as early on.
    - A very risky assumption as it is fundamental to answering Diegos question, If for example the data set was randomly order, and we organized data as if it was chronological it would completely warp the story we are tryna make seen here.
 
+   Assumption 3 
+   15 is considered low for the sake of what diego wants.
+   - I assume 15 is the ideal generic number for what low is considered, at first 10 was the working idea, but then I thought well if the purpose of this info is for rush then wouldnt we want to consider a greater quantity low to cover the rush better.
+   - The two risks in this is assumption is one, generically assigning a number when the different categories of produce require different amounts we can be left with spending way to much of specific ingredients that could go bad. Two 15 instead of 10 is a big jump and off a glance it appears the later orders deal with 1-10 mostly but i figured considering Diego specifies rush it would be best to have a bigger buffer.
+
 ## The 3+ edge cases you found and handled
 
 > **Instructions (delete before your final push):** for each one, give
@@ -39,18 +44,19 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. Line 304 {need to insert whats wrong with it}
-2. _TODO_
+1. Line 304 "Another false item" |  elif command == "REMOVE":
+            if item is None:
+                print(f"SKIPPED - cannot remove {name}: item not in inventory")
+            elif quantity > item.quantity: 
+2. line 344 "9999 remove All Purpose Flour" 
+
 3. _TODO_
 
 ## Function scope
 
-> **Instructions (delete before your final push):** in your own words,
-> why doesn't a variable created inside one of your functions change a
-> variable with the same name somewhere else in the script? What would
-> break if every variable were visible everywhere?
 
-_TODO_
+>A variable created inside a function is local to that function. If every variable were visible everywhere, one function might accidentally change another part of the program’s data, causing unexpected behavior and making bugs harder to find.
+
 
 ## Search complexity: linear scan vs. dict lookup
 
