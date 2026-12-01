@@ -10,6 +10,7 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
+import time
 from dataclasses import dataclass
 @dataclass
 class FoodType:
@@ -137,10 +138,12 @@ def process_transactions(lines):
         elif command == "REMOVE":
             if item is None:
                 print(f"SKIPPED - cannot remove {name}: item not in inventory")
+                #This line checks whether the item exists in the inventory before attempting to remove it. If the item is not found, it prints a message indicating that the removal cannot be performed because the item is not in stock.
             elif quantity > item.quantity:
                 print(f"SKIPPED - cannot remove {quantity} {name}: only {item.quantity} in stock")
             else:
                 item.quantity -= quantity
+                #This line is to remove the item from the inventory if the quantity becomes zero after removal
 
         elif command == "SEARCH":
             if item:
@@ -194,8 +197,39 @@ def print_summary(items):
         print("None")
 
 
+def find_item_dict(item_dict, name):
+    """Dictionary lookup: O(1) average case."""
+    return item_dict.get(name.lower())
+
+
+def build_item_dict(items):
+    """Build a dictionary keyed by lowercase item name."""
+    return {item.name.lower(): item for item in items}
+
+
+def time_lookup(lookup, inventory, name, repetitions=100_000):
+    start = time.perf_counter()
+    for _ in range(repetitions):
+        lookup(inventory, name)
+    return time.perf_counter() - start
+
+
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("data/restaurant_transactions.txt")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
+
+#Above and Beyond section -
+
+item_dict = build_item_dict(items)
+repetitions = 100_000
+target = "Missing Item"
+
+list_time = time_lookup(find_item, items, target, repetitions)
+dict_time = time_lookup(find_item_dict, item_dict, target, repetitions)
+
+print(f"List lookup total: {list_time:.6f} seconds")
+print(f"Dict lookup total: {dict_time:.6f} seconds")
+print(f"List lookup average: {list_time / repetitions:.10f} seconds")
+print(f"Dict lookup average: {dict_time / repetitions:.10f} seconds")

@@ -48,48 +48,33 @@
             if item is None:
                 print(f"SKIPPED - cannot remove {name}: item not in inventory")
             elif quantity > item.quantity: 
-2. line 344 "9999 remove All Purpose Flour" 
+2. line 344 "9999 remove All Purpose Flour" |    elif quantity > item.quantity:
+                print(f"SKIPPED - cannot remove {quantity} {name}: only {item.quantity} in stock")
+            else:
+                item.quantity -= quantity
 
-3. _TODO_
+3. 
 
 ## Function scope
 
 
->A variable created inside a function is local to that function. If every variable were visible everywhere, one function might accidentally change another part of the program’s data, causing unexpected behavior and making bugs harder to find.
+A variable created inside a function is local to that function. If every variable were visible everywhere, one function might accidentally change another part of the program’s data, causing unexpected behavior and making bugs harder to find.
 
 
 ## Search complexity: linear scan vs. dict lookup
 
-> **Instructions (delete before your final push):** which data structure
-> holds your items (a list, a dict keyed by name, or something else)? How
-> does `find_item` look an item up by name? Label your `find_item`'s time
-> complexity: O(n) for a linear scan, or O(1) on average for a dict
-> lookup. Then explain, using your own code, what happens to
-> `find_item`'s runtime if the inventory grows from about 25 items to
-> 10,000.
+
 
 my inventory is stored as a list of FoodType objects. find_item() uses a loop to compare each item’s name with the name being searched for. This is a linear scan, so its time complexity is O(n). With about 25 items it may check up to 25 names. With 430 items it may check up to 430 names—about 17 times as many checks in the worst case. If the item is near the start of the list, it finds it sooner   if it is not in the list, it checks every item.
 
 ## AI-assisted edge-case discovery
 
-> **Instructions (delete before your final push):** your data file has
-> more edge cases than the 3 you need, and real business data has
-> problems nobody planted on purpose. In 1-2 sentences each: what prompt
-> would you give an AI assistant to help you think of more kinds of bad
-> or unexpected input than you found by hand? How would you check its
-> suggestions before trusting them? Name a specific check, not "I'd be
-> careful."
 
 "please explain to me potential edge cases that could pop up in this data set that might not appear in whats available currently?" With alot of the edge cases it suggested we can apply what we have already learned and used to some of these for example ADD or REMOVE without an item name is covered by | if not item_name:
     return None, "item name is empty" | we can test this edge case personally.
 
 ## One real AI prompt, checked
 
-> **Instructions (delete before your final push):** paste one prompt you
-> actually used with an AI during this sprint, word for word, in the box
-> below. Then fill in the four lines under it:
->
-> 
 
 
 > - **Technique:** which technique(s) it uses (Task / Context / Evidence /
