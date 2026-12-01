@@ -53,7 +53,10 @@
             else:
                 item.quantity -= quantity
 
-3. 
+3. Line 381 "ADD,  Kosher Salt  ,7,Dry Goods" | fields = [field.strip() for field in line.strip().split(",")]
+
+4. Line 349 "add,Chicken Breast,5,Protein" | command = fields[0].upper()
+
 
 ## Function scope
 
