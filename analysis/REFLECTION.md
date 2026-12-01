@@ -68,7 +68,7 @@
 > `find_item`'s runtime if the inventory grows from about 25 items to
 > 10,000.
 
-_TODO_
+my inventory is stored as a list of FoodType objects. find_item() uses a loop to compare each item’s name with the name being searched for. This is a linear scan, so its time complexity is O(n). With about 25 items it may check up to 25 names. With 430 items it may check up to 430 names—about 17 times as many checks in the worst case. If the item is near the start of the list, it finds it sooner   if it is not in the list, it checks every item.
 
 ## AI-assisted edge-case discovery
 
@@ -80,7 +80,8 @@ _TODO_
 > suggestions before trusting them? Name a specific check, not "I'd be
 > careful."
 
-_TODO_
+"please explain to me potential edge cases that could pop up in this data set that might not appear in whats available currently?" With alot of the edge cases it suggested we can apply what we have already learned and used to some of these for example ADD or REMOVE without an item name is covered by | if not item_name:
+    return None, "item name is empty" | we can test this edge case personally.
 
 ## One real AI prompt, checked
 
@@ -88,6 +89,9 @@ _TODO_
 > actually used with an AI during this sprint, word for word, in the box
 > below. Then fill in the four lines under it:
 >
+> 
+
+
 > - **Technique:** which technique(s) it uses (Task / Context / Evidence /
 >   Output, one-shot, XML tags, plan mode, tests and edge cases), and
 >   where each one shows up in the prompt.
@@ -101,11 +105,16 @@ _TODO_
 > Didn't use AI? Write the prompt you would have used, label it "not
 > sent", and run the same check on your own code instead.
 
-```text
-(paste your prompt here)
+```in the CHECKLIST_RUBRIC under day 1 what would my objects be in this case did i already create 2?
+
 ```
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
-- **How I checked it:** _TODO_
-- **What the check showed:** _TODO_
+It uses context and evidence to explain objects to me in a more comprehensible way.
+>For your restaurant inventory, each object represents one ingredient, such as tomatoes or onions. FoodType is the class—the blueprint—and your __init__ defines its name, category, and quantity.
+
+You’ve created the class, but not two objects yet: the code currently defines FoodType but doesn’t create instances of it.
+
+>I watched the OOP data camp right after to make sure I understood the vocabulary well enough to come up with more objects the needed so I can better grasp.
+
+> It showed the AI was correct in assessing and teaching me what i didnt understand.
+
